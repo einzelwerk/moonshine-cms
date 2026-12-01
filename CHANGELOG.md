@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project adheres to [Semantic Versioning](https://semver.org/). Until
 `1.0.0` a minor version may contain breaking changes.
 
+## Unreleased
+
+### Added
+
+- `cms-seo.site_name` (`CMS_SITE_NAME`): the name of the site, sent as
+  `openGraph.siteName` of the metadata, which Next writes into `og:site_name`.
+  `null`, the default, leaves the key out, so an installation that does not set it
+  sees no change.
+
 ## 0.2.5 — 2026-11-15
 
 ### Fixed

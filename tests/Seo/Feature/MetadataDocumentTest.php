@@ -152,6 +152,20 @@ it('defaults the Open Graph type to a website and the card to the small one with
         ->and($document['twitter']['images'])->toBe([]);
 });
 
+it('names the site in Open Graph only when the installation configures a name', function (): void {
+    $owner = Make::owner();
+
+    expect(Make::document(Make::context($owner))['openGraph'])->not->toHaveKey('siteName');
+
+    Config::set('cms-seo.site_name', 'Tixcom');
+
+    expect(Make::document(Make::context($owner))['openGraph']['siteName'])->toBe('Tixcom');
+
+    Config::set('cms-seo.site_name', '  ');
+
+    expect(Make::document(Make::context($owner))['openGraph'])->not->toHaveKey('siteName');
+});
+
 it('carries the indexing switches into robots and allows both by default', function (): void {
     $owner = Make::owner();
 
