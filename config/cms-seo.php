@@ -15,6 +15,13 @@ return [
     'site_url' => env('CMS_SITE_URL', env('APP_URL')),
 
     /*
+     * The name of the site as a whole, not of a page: Open Graph shows it
+     * beside the title of a card. `null` leaves `siteName` out of the
+     * metadata.
+     */
+    'site_name' => env('CMS_SITE_NAME'),
+
+    /*
      * How the language appears in an address: `always` puts a prefix on every
      * language, `never` puts none at all. `always` is the default of
      * next-intl and therefore ours.

@@ -78,6 +78,7 @@ final readonly class MetadataDocumentBuilder
                 'description' => $ogDescription,
                 'type' => self::nonEmpty($metadata?->og_type) ?? 'website',
                 'images' => $ogImage === null ? [] : [self::imagePayload($ogImage)],
+                ...$this->siteName(),
             ],
             'twitter' => [
                 'card' => self::nonEmpty($metadata?->tw_card) ?? ($twitterImage === null ? 'summary' : 'summary_large_image'),
@@ -87,6 +88,16 @@ final readonly class MetadataDocumentBuilder
             ],
             'robots' => self::robots($metadata),
         ];
+    }
+
+    /**
+     * @return array{siteName?: string}
+     */
+    private function siteName(): array
+    {
+        $name = self::nonEmpty($this->config->get('cms-seo.site_name'));
+
+        return $name === null ? [] : ['siteName' => $name];
     }
 
     /**

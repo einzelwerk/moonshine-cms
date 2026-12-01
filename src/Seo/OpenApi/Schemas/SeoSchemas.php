@@ -44,6 +44,7 @@ use OpenApi\Attributes as OA;
                 new OA\Property(property: 'title', description: 'Заголовок', type: 'string', nullable: true),
                 new OA\Property(property: 'description', description: 'Описание', type: 'string', nullable: true),
                 new OA\Property(property: 'type', description: 'Тип объекта Open Graph', type: 'string', example: 'website'),
+                new OA\Property(property: 'siteName', description: 'Название сайта (`cms-seo.site_name`); нет ключа, когда не задано', type: 'string', example: 'Tixcom'),
                 new OA\Property(
                     property: 'images',
                     description: 'Изображения',

@@ -727,6 +727,7 @@ reload; identical inline assets are rendered once.
 | Key | Default | What it is |
 |---|---|---|
 | `cms-seo.site_url` | `CMS_SITE_URL`, else `APP_URL` | The address of the public site, which is another host in a headless setup. |
+| `cms-seo.site_name` | `CMS_SITE_NAME`, else `null` | The name of the site, sent as `openGraph.siteName`; `null` leaves the key out. |
 | `cms-seo.locale_prefix` | `always` | `always` puts the language into every address, `never` into none. |
 | `cms-seo.image_preset` | `null` | The media preset of the card picture; `null`, or a variant that is not ready, means the original. |
 | `cms-seo.sitemap.per_file` | `10000` | Entries in one file of the sitemap, at most 50 000. |
