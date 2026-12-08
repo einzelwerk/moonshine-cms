@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project adheres to [Semantic Versioning](https://semver.org/). Until
 `1.0.0` a minor version may contain breaking changes.
 
+## Unreleased
+
+### Fixed
+
+- The rows of a repeater are saved in the order the editor left them. The save took
+  them in the order their keys arrived in, and a server that parses the form itself
+  (RoadRunner under Octane) hands those keys over in any order: a slider reordered by
+  drag and drop came back shuffled. The rows are now ordered by their key, which the
+  panel renumbers by position after every drag, and a validation error still names
+  the row it belongs to.
+
 ## 0.2.6 — 2026-12-01
 
 ### Added
