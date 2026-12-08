@@ -298,8 +298,8 @@ final readonly class SaveBlock
 
     /**
      * Which keys the rows of every repeater of the schema arrived under, by
-     * the path of the repeater. The filter is the one the assembler applies,
-     * so the n-th key here is the n-th row it built.
+     * the path of the repeater. The order and the filter are the ones the
+     * assembler applies, so the n-th key here is the n-th row it built.
      *
      * @param  list<Field>  $fields
      * @param  array<array-key, mixed>  $raw
@@ -325,11 +325,7 @@ final readonly class SaveBlock
 
             $keys = [];
 
-            foreach ($value as $rowKey => $row) {
-                if (! is_array($row)) {
-                    continue;
-                }
-
+            foreach (ContentAssembler::rows($value) as $rowKey => $row) {
                 $rows += $this->rowKeys($field->getFields(), $row, $key.'.'.count($keys));
                 $keys[] = $rowKey;
             }
