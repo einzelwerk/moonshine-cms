@@ -197,6 +197,55 @@ it('stores a link of a repeater row in the shape the core declares', function ()
         ->and($slides[1]['link'])->toBe(['kind' => 'page', 'attributes' => ['page' => $target->uuid], 'new_tab' => true]);
 });
 
+it('stores the rows of a repeater in the order of their keys and not of their arrival', function (): void {
+    $owner = editorOwner();
+    $block = cmsBlock($owner, ['type' => 'slides', 'name' => 'Слайдер']);
+
+    // RoadRunner hands the keys of a form array over in any order; the key is
+    // the position the panel gave the row after a drag.
+    $response = $this->post(editorUrl('saveCmsBlock', $owner), [
+        'block' => $block->getKey(),
+        'version' => blockVersion($block),
+        'name' => 'Слайдер',
+        'content' => [
+            'slides' => [
+                3 => ['title' => ['ru' => 'Третий']],
+                10 => ['title' => ['ru' => 'Десятый']],
+                1 => ['title' => ['ru' => 'Первый']],
+                2 => ['title' => ['ru' => 'Второй']],
+            ],
+        ],
+    ]);
+
+    $response->assertOk();
+
+    expect(array_column(array_column($block->refresh()->content['slides'], 'title'), 'ru'))
+        ->toBe(['Первый', 'Второй', 'Третий', 'Десятый']);
+});
+
+it('reports an error of a repeater row under the key that row arrived with', function (): void {
+    $owner = editorOwner();
+    $block = cmsBlock($owner, ['type' => 'slides', 'name' => 'Слайдер']);
+    $link = static fn (string $url): array => ['kind' => 'url', 'attributes' => ['url' => $url], 'new_tab' => '0'];
+
+    $response = $this->post(editorUrl('saveCmsBlock', $owner), [
+        'block' => $block->getKey(),
+        'version' => blockVersion($block),
+        'name' => 'Слайдер',
+        'content' => [
+            'slides' => [
+                3 => ['title' => ['ru' => 'Третий'], 'link' => $link('javascript:alert(1)')],
+                1 => ['title' => ['ru' => 'Первый'], 'link' => $link('https://example.test/1')],
+                2 => ['title' => ['ru' => 'Второй'], 'link' => $link('https://example.test/2')],
+            ],
+        ],
+    ]);
+
+    $response->assertStatus(422);
+    $response->assertJsonValidationErrors(['content.slides.3.link']);
+    $response->assertJsonMissingValidationErrors(['content.slides.1.link', 'content.slides.2.link']);
+});
+
 it('refuses a block of another owner', function (): void {
     $owner = editorOwner();
     $other = editorOwner(['name' => 'Other']);

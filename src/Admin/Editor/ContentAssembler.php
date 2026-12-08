@@ -204,6 +204,25 @@ final readonly class ContentAssembler
     }
 
     /**
+     * The rows of a repeater in the order the editor left them. The panel
+     * renumbers the rows by their place after every drag, so the key is the
+     * position; the order the keys arrive in is not, because a server that
+     * parses the form itself (RoadRunner under Octane) hands the keys of an
+     * array over in any order.
+     *
+     * @param  array<array-key, mixed>  $raw
+     * @return array<array-key, array<array-key, mixed>>
+     */
+    public static function rows(array $raw): array
+    {
+        $rows = array_filter($raw, is_array(...));
+
+        ksort($rows, SORT_NATURAL);
+
+        return $rows;
+    }
+
+    /**
      * @return list<array<string, mixed>>|null
      */
     private function repeater(RepeaterField $field, mixed $raw): ?array
@@ -214,10 +233,8 @@ final readonly class ContentAssembler
 
         $items = [];
 
-        foreach ($raw as $item) {
-            if (is_array($item)) {
-                $items[] = $this->fields($field->getFields(), $item);
-            }
+        foreach (self::rows($raw) as $item) {
+            $items[] = $this->fields($field->getFields(), $item);
         }
 
         return $items;
